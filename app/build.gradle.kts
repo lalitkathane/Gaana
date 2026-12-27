@@ -36,7 +36,7 @@ configure<ApplicationExtension> {
             minorApiLevel = NEWPIPE_VERSION_SDK_COMPILE_MINOR
         }
     }
-    namespace = NEWPIPE_APPLICATION_ID_OLD
+    namespace = "org.schabi.newpipe"
 
     defaultConfig {
         applicationId = NEWPIPE_APPLICATION_ID_OLD
