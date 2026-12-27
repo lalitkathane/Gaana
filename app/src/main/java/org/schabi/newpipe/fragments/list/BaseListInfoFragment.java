@@ -291,7 +291,7 @@ public abstract class BaseListInfoFragment<I extends InfoItem, L extends ListInf
     }
 
     private List<org.schabi.newpipe.extractor.InfoItem> filterBlockedItems(
-            final List<org.schabi.newpipe.extractor.InfoItem> items) {
+            final List<? extends org.schabi.newpipe.extractor.InfoItem> items) {
         if (items == null) {
             return null;
         }
