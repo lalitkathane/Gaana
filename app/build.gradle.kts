@@ -181,14 +181,6 @@ afterEvaluate {
     }
 }
 
-sonar {
-    properties {
-        property("sonar.projectKey", "TeamGaana_Gaana")
-        property("sonar.organization", "teamnewpipe")
-        property("sonar.host.url", "https://sonarcloud.io")
-    }
-}
-
 dependencies {
     // Desugaring
     coreLibraryDesugaring(libs.android.desugar)
