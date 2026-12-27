@@ -163,6 +163,7 @@ public final class VideoDetailFragment
 
     // tabs
     private boolean showComments;
+    private boolean commentsUnlocked = false;
     private boolean showRelatedItems;
     private boolean showDescription;
     private String selectedTabTag;
@@ -552,9 +553,11 @@ public final class VideoDetailFragment
     }
 
     private void setOnLongClickListeners() {
-        binding.detailTitleRootLayout.setOnLongClickListener(makeOnLongClickListener(info ->
+        binding.detailTitleRootLayout.setOnLongClickListener(makeOnLongClickListener(info -> {
                 ShareUtils.copyToClipboard(requireContext(),
-                        binding.detailVideoTitleView.getText().toString())));
+                        binding.detailVideoTitleView.getText().toString());
+                unlockCommentsAndOpenTab();
+            }));
         binding.detailUploaderRootLayout.setOnLongClickListener(makeOnLongClickListener(info -> {
             if (isEmpty(info.getSubChannelUrl())) {
                 Log.w(TAG, "Can't open parent channel because we got no parent channel URL");
@@ -975,6 +978,9 @@ public final class VideoDetailFragment
     }
 
     private boolean shouldShowComments() {
+        if (!commentsUnlocked) {
+            return false;
+        }
         try {
             return showComments && NewPipe.getService(serviceId)
                     .getServiceInfo()
@@ -982,6 +988,18 @@ public final class VideoDetailFragment
                     .contains(COMMENTS);
         } catch (final ExtractionException e) {
             return false;
+        }
+    }
+
+    public void unlockCommentsAndOpenTab() {
+        if (commentsUnlocked) {
+            return;
+        }
+        commentsUnlocked = true;
+        initTabs();
+        final int commentsTabPos = pageAdapter.getItemPositionByTitle(COMMENTS_TAB_TAG);
+        if (commentsTabPos >= 0) {
+            binding.viewPager.setCurrentItem(commentsTabPos, true);
         }
     }
 
@@ -1032,6 +1050,9 @@ public final class VideoDetailFragment
 
     public void scrollToComment(final CommentsInfoItem comment) {
         final int commentsTabPos = pageAdapter.getItemPositionByTitle(COMMENTS_TAB_TAG);
+        if (commentsTabPos < 0) {
+            return;
+        }
         final Fragment fragment = pageAdapter.getItem(commentsTabPos);
         if (!(fragment instanceof CommentsFragment)) {
             return;

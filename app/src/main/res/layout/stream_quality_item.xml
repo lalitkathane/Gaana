@@ -21,6 +21,7 @@
         android:layout_height="22dp"
         android:layout_alignParentTop="true"
         android:layout_toRightOf="@+id/wo_sound_icon"
+        android:layout_toLeftOf="@+id/stream_size"
         android:ellipsize="end"
         android:gravity="left|bottom"
         android:maxLines="1"
@@ -37,6 +38,7 @@
         android:layout_height="26dp"
         android:layout_alignParentBottom="true"
         android:layout_toRightOf="@+id/wo_sound_icon"
+        android:layout_toLeftOf="@+id/stream_size"
         android:ellipsize="end"
         android:gravity="left|top"
         android:maxLines="1"
@@ -61,5 +63,6 @@
         android:visibility="gone"
         tools:ignore="RtlHardcoded"
         tools:text="123.4 MB"
-        tools:visibility="visible" />
+        tools:visibility="visible" 
+        android:ellipsize="end"/>
 </RelativeLayout>

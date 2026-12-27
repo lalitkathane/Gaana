@@ -8,7 +8,6 @@ package net.newpipe.app.navigation
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.staticCompositionLocalOf
 import co.touchlab.kermit.Logger
-import net.newpipe.app.screen.about.AboutScreen
 import net.newpipe.app.screen.settings.AppearanceSettingsScreen
 import net.newpipe.app.screen.settings.BackupRestoreSettingsScreen
 import net.newpipe.app.screen.settings.ChannelNotificationSettingsScreen
@@ -36,10 +35,7 @@ import org.koin.dsl.navigation3.navigation
  */
 @OptIn(KoinExperimentalAPI::class)
 fun navModule() = module {
-    navigation<Destination.About> {
-        AboutScreen()
-    }
-
+    
     navigation<Destination.Settings> {
         SettingsHomeScreen()
     }
