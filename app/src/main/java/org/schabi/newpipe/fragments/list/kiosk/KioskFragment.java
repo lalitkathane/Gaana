@@ -390,7 +390,7 @@ public class KioskFragment extends BaseListInfoFragment<StreamInfoItem, KioskInf
         if (filtered.isEmpty() && !rawLiveItems.isEmpty()) {
             filterEmptyStateActive = true;
             showEmptyState();
-            setEmptyStateMessage("No matching live streams");
+            setEmptyStateMessage(R.string.no_matching_live_streams);
         } else if (filterEmptyStateActive) {
             filterEmptyStateActive = false;
             hideLoading();
