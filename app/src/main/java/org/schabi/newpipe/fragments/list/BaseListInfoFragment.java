@@ -205,7 +205,7 @@ public abstract class BaseListInfoFragment<I extends InfoItem, L extends ListInf
         super.handleNextItems(result);
 
         currentNextPage = result.getNextPage();
-        infoListAdapter.addInfoItemList(filterBlockedItems(result.getItems()));
+        infoListAdapter.addInfoItemList(new ArrayList<>(filterBlockedItems(result.getItems())));
 
         showListFooter(hasMoreItems());
 
@@ -233,7 +233,7 @@ public abstract class BaseListInfoFragment<I extends InfoItem, L extends ListInf
 
         if (infoListAdapter.getItemsList().isEmpty()) {
             if (!result.getRelatedItems().isEmpty()) {
-                infoListAdapter.addInfoItemList(filterBlockedItems(result.getRelatedItems()));
+                infoListAdapter.addInfoItemList(new ArrayList<>(filterBlockedItems(result.getRelatedItems())));
                 showListFooter(hasMoreItems());
             } else if (hasMoreItems()) {
                 loadMoreItems();
