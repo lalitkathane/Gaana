@@ -210,7 +210,7 @@ public class KioskFragment extends BaseListInfoFragment<StreamInfoItem, KioskInf
     private void setupLiveFilterSpinner(@NonNull final View rootView) {
         final View filterBar = rootView.findViewById(R.id.live_filter_bar);
         final Spinner spinner = rootView.findViewById(R.id.live_filter_spinner);
-        final View editButton = rootView.findViewById(R.id.live_filter_edit_button);
+        final View editButton = null;
         if (filterBar == null || spinner == null) {
             return;
         }
@@ -290,12 +290,12 @@ public class KioskFragment extends BaseListInfoFragment<StreamInfoItem, KioskInf
         final int verticalPadding = (int) (12 * ctx.getResources().getDisplayMetrics().density);
 
         final EditText input = new EditText(ctx);
-        input.setHint(R.string.live_filter_custom_hint);
+        input.setHint("e.g. lofi, marathi news, gaana");
         input.setText(customLiveKeyword);
         input.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding);
 
         customKeywordDialog = new AlertDialog.Builder(ctx)
-                .setTitle(R.string.live_filter_custom_title)
+                .setTitle("Custom Live Filter")
                 .setView(input)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
                     customLiveKeyword = input.getText().toString().trim();
@@ -321,7 +321,7 @@ public class KioskFragment extends BaseListInfoFragment<StreamInfoItem, KioskInf
             return;
         }
         final Spinner spinner = root.findViewById(R.id.live_filter_spinner);
-        final View editButton = root.findViewById(R.id.live_filter_edit_button);
+        final View editButton = null;
         if (editButton != null) {
             editButton.setVisibility(CATEGORY_CUSTOM.equals(selectedLiveCategory)
                     ? View.VISIBLE : View.GONE);
@@ -390,7 +390,7 @@ public class KioskFragment extends BaseListInfoFragment<StreamInfoItem, KioskInf
         if (filtered.isEmpty() && !rawLiveItems.isEmpty()) {
             filterEmptyStateActive = true;
             showEmptyState();
-            setEmptyStateMessage(R.string.no_matching_live_streams);
+            setEmptyStateMessage("No matching live streams");
         } else if (filterEmptyStateActive) {
             filterEmptyStateActive = false;
             hideLoading();
@@ -437,7 +437,7 @@ public class KioskFragment extends BaseListInfoFragment<StreamInfoItem, KioskInf
             if (ASCII_WORD_PATTERN.matcher(needle).matches()) {
                 final Pattern boundary = Pattern.compile(
                         "\\b" + Pattern.quote(needle) + "\\b",
-                        Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CHARACTER_CASE);
+                        Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
                 if (boundary.matcher(haystack).find()) {
                     return true;
                 }
@@ -492,16 +492,6 @@ public class KioskFragment extends BaseListInfoFragment<StreamInfoItem, KioskInf
 
         name = kioskTranslatedName;
         setTitle(kioskTranslatedName);
-    }
-
-    @Override
-    public void handleResult(@NonNull final ListExtractor.InfoItemsPage<StreamInfoItem> result) {
-        super.handleResult(result);
-
-        if (isYouTubeLiveKiosk() && result.getItems() != null) {
-            mergeLiveItems(result.getItems(), /* replace= */ false);
-            applyLiveFilter();
-        }
     }
 
     @Override
