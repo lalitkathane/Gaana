@@ -25,6 +25,7 @@ import org.schabi.newpipe.views.NewPipeRecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Queue;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
@@ -204,7 +205,7 @@ public abstract class BaseListInfoFragment<I extends InfoItem, L extends ListInf
         super.handleNextItems(result);
 
         currentNextPage = result.getNextPage();
-        infoListAdapter.addInfoItemList(result.getItems());
+        infoListAdapter.addInfoItemList(filterBlockedItems(result.getItems()));
 
         showListFooter(hasMoreItems());
 
@@ -232,7 +233,7 @@ public abstract class BaseListInfoFragment<I extends InfoItem, L extends ListInf
 
         if (infoListAdapter.getItemsList().isEmpty()) {
             if (!result.getRelatedItems().isEmpty()) {
-                infoListAdapter.addInfoItemList(result.getRelatedItems());
+                infoListAdapter.addInfoItemList(filterBlockedItems(result.getRelatedItems()));
                 showListFooter(hasMoreItems());
             } else if (hasMoreItems()) {
                 loadMoreItems();
@@ -287,5 +288,21 @@ public abstract class BaseListInfoFragment<I extends InfoItem, L extends ListInf
             isLoading.set(false);
             showSnackBarError(errorInfo);
         }
+    }
+
+    private List<org.schabi.newpipe.extractor.InfoItem> filterBlockedItems(
+            final List<org.schabi.newpipe.extractor.InfoItem> items) {
+        if (items == null) {
+            return null;
+        }
+        final List<org.schabi.newpipe.extractor.InfoItem> filtered = new ArrayList<>();
+        for (final org.schabi.newpipe.extractor.InfoItem item : items) {
+            final String name = item.getName();
+            if (name != null && name.toUpperCase(Locale.ROOT).contains("OSEES & DYNASTY HANDBAG")) {
+                continue;
+            }
+            filtered.add(item);
+        }
+        return filtered;
     }
 }
